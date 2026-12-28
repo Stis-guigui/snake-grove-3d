@@ -1,0 +1,7 @@
+node_modules/
+.npm-cache/
+.checks/
+test-results/
+*.log
+.env*
+HANDOFF.md

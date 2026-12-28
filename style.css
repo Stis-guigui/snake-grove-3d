@@ -1,0 +1,73 @@
+* { box-sizing: border-box }
+:root { font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #174654; --ink: #174654; --edge: clamp(15px, 3.1vw, 64px); --control: clamp(42px, 5.9vh, 56px) }
+body { margin: 0; overflow: hidden; background: linear-gradient(#64cbfb, #dcfbff 66%, #abdfcc); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent }
+main { position: relative; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0,1fr) auto; padding: max(2.8vh, env(safe-area-inset-top)) 0 max(2.3vh, env(safe-area-inset-bottom)); touch-action: none }
+#sky, #world { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+header { position: relative; z-index: 1; padding:0 var(--edge); display:grid; grid-template-columns:1fr auto 1fr; align-items:center }
+h1 { width:max-content; margin:0; position:relative; font: 1000 clamp(28px, min(3.25vw,5.8vh),60px)/1.15 "Microsoft YaHei",sans-serif; letter-spacing:.025em; transform:rotate(-4deg); color:white; -webkit-text-stroke:.17em #15546a; paint-order:stroke fill; filter:drop-shadow(0 .085em 0 #0d445c) drop-shadow(0 .095em .02em #297ba244) }
+h1 span { text-shadow:0 .045em #c6f4f3; -webkit-text-stroke:.032em currentColor; position:relative }
+h1 span::before { content:'贪吃蛇'; position:absolute; -webkit-text-stroke:.19em #15546a; z-index:-1 }
+.sprig { position:absolute; width:.86em; left:-.34em; top:-.32em; stroke:#15546a; stroke-width:5; transform:rotate(-14deg) }
+h1 b { font:italic 1000 1.05em/1 "Arial Black",Arial,sans-serif; color:#ffda38; letter-spacing:-.075em; margin-left:.1em; text-shadow:0 .052em #f2990d }
+nav,.actions,.controls,.keys,#scores,#scores>div,button { display:flex; align-items:center; justify-content:center }
+nav { justify-self:end; gap:clamp(8px,1vw,16px) }
+.cream,dialog { border:2.5px solid #226078; background:linear-gradient(#fffef0 30%,#fff6d9); box-shadow:inset 0 -4px #f6e2b7, inset 0 2px 1px white,0 3px #165471,0 6px 8px #164d6325 }
+button { font:inherit; color:var(--ink); cursor:pointer; transition: transform .15s,filter .15s; touch-action:manipulation }
+button.cream { width:var(--control); height:var(--control); border-radius:38%; padding:0 }
+button svg { width:56%; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:2.4; pointer-events:none }
+button:focus-visible { outline:4px solid white; outline-offset:5px }
+@media (hover:hover) { button:hover { transform:translateY(-3px); filter:brightness(1.04) } }
+button:active { transform:translateY(3px) scale(.98) }
+#scores { border-radius:60px; padding:0 .3em; height:calc(var(--control) + 10px); font-size:clamp(19px,3.35vh,33px) }
+#scores>div { display:grid; grid-template-columns:auto auto; grid-template-rows:auto 1fr; column-gap:.36em; align-items:center; padding:0 .8em; line-height:1.02; min-width:4.2em }
+#scores>div+div { border-left:2px solid #eadbb9 }
+#scores svg { width:1.38em; height:1.38em; grid-row:1/3 }
+#scores strong { font:1000 .92em/1 Arial,sans-serif; margin-top:.05em }
+#scores span { font-size:clamp(11px, .44em,15px); color:#54716b; font-weight:800; white-space:nowrap }
+#field { position:relative; margin: .4vh 0 .1vh }
+#world { touch-action:none }
+footer { display:grid; justify-items:center; gap:clamp(16px,2.65vh,28px); position:relative }
+.actions { gap:16px }
+.honey { position:relative; gap:.36em; padding:0 1.2em; min-width:8em; height:2.34em; border-radius:1.35em; font-size:clamp(22px,3.25vh,36px); font-weight:950; letter-spacing:.055em; color:#6d330f; text-shadow:0 2px #ffec89; background:linear-gradient(#ffe66a 0%,#ffce23 62%,#ffbc16 100%); border:3px solid #834016; box-shadow:inset 0 .14em #fff69d,inset 0 -.14em #fca403,0 .17em #db6816,0 .27em #793d22,0 .36em .4em #23442345 }
+.honey svg { width:1.06em; height:1.06em; filter:drop-shadow(0 2px 0 #ffe782) }
+.honey::after { content:""; position:absolute; top:12%; left:8%; width:9%; height:7%; background:#fffabd; transform:rotate(-19deg); border-radius:100% }
+[data-phase=running] .honey { font-size:clamp(18px,2.8vh,29px); min-width:6em; padding:0 .9em }
+.controls { gap:1.4em; color:#144f60; font-size:clamp(13px,1.7vh,18px); line-height:1.6; font-weight:800; text-shadow:0 1px #ffffff87 }
+.keys { gap:.23em }
+kbd { display:inline-grid; place-items:center; font:700 1em/1 system-ui; padding:0 .32em; min-width:1.75em; height:1.63em; border-radius:.38em; background:#fffff3df; box-shadow:0 2px #2f7183; border:1.5px solid #468396 }
+kbd:last-of-type { margin-right:.28em }
+.touch { display:none }
+dialog { text-align:center; padding:28px clamp(18px,4vw,36px) 32px; border-radius:32px; width:min(370px,90vw); color:var(--ink); overflow:auto; max-height:90dvh }
+dialog::backdrop { background:#0a435578; backdrop-filter:blur(4px) }
+dialog h2 { margin:0 0 14px; font-size:28px }
+#rules { text-align:left; line-height:1.6; font-size:15px }
+#result { white-space:pre-line; font-size:18px; line-height:1.65; font-weight:700 }
+dialog .honey { font-size:20px; margin:22px auto 0 }
+#toast { position:absolute; left:50%; top:15%; transform:translateX(-50%); pointer-events:none; color:white; font-weight:bold; background:#12465adc; border-radius:26px; padding:9px 20px }
+[hidden] { display:none !important }
+@media (pointer:coarse),(max-width:640px) {
+ .keys { display:none }
+ .touch { display:inline }
+}
+@media (max-width:720px) and (orientation:portrait) {
+ :root { --control:41px }
+ main { padding: max(3vh,env(safe-area-inset-top)) 0 max(5vh,env(safe-area-inset-bottom)) }
+ header { grid-template-columns:1fr auto; row-gap:3vh }
+ #scores { grid-row:2; grid-column:1/-1; justify-self:center; font-size:22px; height:54px }
+ h1 { font-size:clamp(24px,7.7vw,38px) }
+ nav { gap:7px }
+ .honey { font-size:25px }
+ .controls { font-size:15px }
+}
+@media (max-height:540px) and (orientation:landscape) {
+ :root { --control:34px; --edge:14px }
+ main { padding:9px 0 13px }
+ .controls { display:none }
+ h1 { font-size:23px }
+ #scores { height:38px; font-size:18px }
+ #scores>div { display:flex; gap:.32em; padding:0 .4em; min-width:3em }
+ #scores svg { width:1.15em; height:1.15em }
+ #scores span { display:none }
+ .honey { font-size:17px }
+}
+@media (prefers-reduced-motion:reduce) { button { transition:none } }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#81d7fa">
+<title>森林贪吃蛇 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='22' fill='%23ffbf26'/%3E%3Cpath d='M23 42q9 9 18 0' stroke='%2350391d' stroke-width='4' fill='none'/%3E%3Ccircle cx='19' cy='25' r='6'/%3E%3Ccircle cx='45' cy='25' r='6'/%3E%3C/svg%3E">
+<style>/* styles */</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <linearGradient id="red" x2=".4" y2="1"><stop stop-color="#ff8864"/><stop offset=".54" stop-color="#ff4536"/><stop offset="1" stop-color="#d82227"/></linearGradient>
+  <linearGradient id="gold" x2=".25" y2="1"><stop stop-color="#fff69b"/><stop offset=".48" stop-color="#ffce2c"/><stop offset="1" stop-color="#ff9116"/></linearGradient>
+  <symbol id="fruit" viewBox="0 0 48 48">
+   <path d="M24 20Q25 8 18 5" fill="none" stroke="#69391e" stroke-width="4" stroke-linecap="round"/>
+   <path d="M25 13Q26 0 41 3Q40 14 25 13Z" fill="#7dce39" stroke="#357d43" stroke-width="2"/>
+   <path d="M24 16C7 7-1 26 11 41Q15 47 24 44Q34 47 38 40C49 22 39 9 24 16Z" fill="url(#red)" stroke="#b7312c" stroke-width="2.8"/>
+   <path d="M12 27Q12 21 17 21" fill="none" stroke="#fff8e5" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cup" viewBox="0 0 48 48">
+   <g stroke="#b76618" stroke-width="2.6" stroke-linejoin="round" fill="url(#gold)">
+    <path d="M13 10H3Q3 26 19 26M35 10H45Q44 26 29 26" stroke-width="4" fill="none"/>
+    <path d="M11 6H37Q37 29 28 30L27 36Q33 36 34 41H14Q15 36 21 36L20 30Q11 29 11 6Z"/>
+    <rect x="9" y="4" width="30" height="5" rx="2.5"/><rect x="12" y="40" width="24" height="5" rx="2" fill="#f59b21"/>
+   </g>
+   <path d="m24 11 2.3 4.8 5.3.9-3.9 3.7.9 5.4-4.6-2.6-4.6 2.6.9-5.4-3.9-3.7 5.3-.9Z" fill="#fffaac"/>
+  </symbol>
+  <symbol id="loud" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M16 9q2 3 0 6m3-9q5 6 0 12"/></symbol>
+  <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
+  <symbol id="view" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><path d="M7.4 8a4.6 4.6 0 1 1 7.4 3.4C13 12.7 12 12.9 12 15m0 4.1v.15" stroke-width="3.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5 4Q5 1 8 2.6l13 7.6q2.8 1.8 0 3.6L8 21.4Q5 23 5 20Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5.5"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .8 7M3 4v7h7" stroke-width="3"/></symbol>
+ </defs>
+</svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+ <header>
+  <h1 aria-label="森林贪吃蛇 3D"><svg viewBox="0 0 55 40" class="sprig" aria-hidden="true"><path d="M29 36Q1 37 4 10Q28 9 29 36Z" fill="#7bd432"/><path d="M30 34Q24 5 50 4Q54 29 30 34Z" fill="#b2ed40"/></svg><span>贪吃蛇</span><b>3D</b></h1>
+  <div id="scores" class="cream">
+   <div><svg aria-hidden="true"><use href="#fruit"/></svg><span>得分</span><strong id="score">0</strong></div>
+   <div><svg aria-hidden="true"><use href="#cup"/></svg><span>最高分</span><strong id="best">0</strong></div>
+  </div>
+  <nav aria-label="游戏选项">
+   <button class="cream" id="sound" aria-label="静音" title="静音"><svg><use href="#loud"/></svg></button>
+   <button class="cream" id="camera" aria-label="切换俯视视角" title="切换俯视视角 (C)"><svg><use href="#view"/></svg></button>
+   <button class="cream" id="guide" aria-label="玩法说明" title="玩法说明"><svg><use href="#help"/></svg></button>
+  </nav>
+ </header>
+ <div id="field"><canvas id="world" aria-label="15 列、11 行的森林棋盘。用方向键或滑动控制小蛇。"></canvas></div>
+ <footer>
+  <div class="actions">
+   <button id="primary" class="honey"><svg><use href="#play"/></svg><span>开始游戏</span></button>
+   <button id="reset" class="cream" hidden title="重新开始" aria-label="重新开始"><svg><use href="#back"/></svg></button>
+  </div>
+  <div class="controls"><span class="keys"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 移动</span><span class="keys"><kbd>空格</kbd> 开始 / 暂停</span><span class="touch">在棋盘上滑动转向</span></div>
+ </footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="panel" aria-labelledby="title">
+ <h2 id="title"></h2>
+ <div id="rules">
+  <p>用方向键、WASD 或在屏幕上滑动转向。小蛇不能直接掉头。</p>
+  <p>每吃一个苹果得 <b>10 分</b>，身体长一格。每吃三个苹果加速一次。</p>
+  <p>别撞到草地边缘或自己的身体。填满棋盘即可获胜！</p>
+  <p>空格键开始或暂停，按 C 切换视角。</p>
+ </div>
+ <p id="result"></p>
+ <button class="honey" id="confirm"></button>
+</dialog>
+<noscript>请启用 JavaScript 以运行游戏。</noscript>
+<!-- license -->
+<script>/* game */</script>
+</body>
+</html>
